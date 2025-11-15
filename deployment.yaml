@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-kubernetes-test
+  namespace: default
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: app-kubernetes-test
+  template:
+    metadata:
+      labels:
+        app: app-kubernetes-test
+    spec:
+      containers:
+      - name: app-kubernetes-test
+        image: app-kubernetes-test:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 80
+      env:
+      - name: MYSQL_DATABASE
+        valueFrom:
+          configMapKeyRef:
+            name: mysql-config
+            key: MYSQL_DATABASE
+      - name: MYSQL_USER
+        valueFrom:
+          configMapKeyRef:
+            name: mysql-config
+            key: MYSQL_USER

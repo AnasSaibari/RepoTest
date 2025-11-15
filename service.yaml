@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-kubernetes-test-service
+  namespace: default
+spec:
+  type: NodePort # ← Ajout nécessaire pour autoriser nodePort
+  selector:
+    app: app-kubernetes-test
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+      nodePort: 30005 # Doit être entre 30000 et 32767
